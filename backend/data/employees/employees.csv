@@ -1,0 +1,11 @@
+Employee,Skills,Projects,Performance,Experience_Years,Department
+Shravan,"Python,FastAPI,SQL,LangChain,GenAI","HR Bot,ERP API,PACE Prototype",9,3,Backend
+Arjun,"React,JavaScript,UI,HTML,CSS","Sales Dashboard,CRM Portal,Customer Portal",8,2,Frontend
+Ravi,"Testing,QA,Automation,Selenium","ERP Migration,HR Bot,Banking Portal",9,4,QA
+Kumar,"Python,Machine Learning,Data Analysis","Prediction Engine,Recommendation System",8,2,AI/ML
+Priya,"React,Testing,JavaScript","Customer Portal,E-Commerce Dashboard",8,3,Frontend
+Naveen,"Java,Spring Boot,SQL","Inventory System,Banking API",8,4,Backend
+Ananya,"Python,GenAI,Prompt Engineering,LangGraph","Document Assistant,AI Career Coach",9,3,AI/ML
+Vikram,"DevOps,Docker,Kubernetes,AWS","Cloud Migration,Deployment Pipeline",8,5,DevOps
+Meena,"Business Analysis,Documentation,JIRA","ERP Upgrade,CRM Rollout",9,6,Business Analyst
+Karthik,"Python,FastAPI,Machine Learning","Fraud Detection System,Analytics Platform",8,3,AI/ML

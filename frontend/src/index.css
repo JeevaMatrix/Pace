@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================
+   Theme tokens
+   Dark is the default (:root). `.light` on <html> — toggled by
+   ThemeContext — overrides every one of these same variable names,
+   which is why no component file needs a `dark:`/`light:` variant:
+   the underlying color a class like `bg-ink-850` resolves to just
+   changes with the class on <html>.
+   ========================================================== */
+
+:root {
+  --ink-950-rgb: 8 12 20;
+  --ink-900-rgb: 13 20 32;
+  --ink-850-rgb: 17 26 41;
+  --ink-800-rgb: 21 32 48;
+  --ink-700-rgb: 27 39 64;
+  --ink-600-rgb: 36 50 82;
+  --ink-line-rgb: 34 48 74;
+  --ink-linesoft-rgb: 26 36 54;
+
+  --paper-hi-rgb: 238 242 251;
+  --paper-mid-rgb: 159 174 200;
+  --paper-dim-rgb: 103 117 143;
+
+  --gate-rgb: 245 166 35;
+  --gate-hi-rgb: 255 199 97;
+  --verified-rgb: 45 212 191;
+  --signal-red-rgb: 244 87 75;
+  --signal-violet-rgb: 139 124 246;
+
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.02) inset,
+    0 12px 30px -18px rgba(0, 0, 0, 0.6);
+  --shadow-gate: 0 0 0 1px rgba(245, 166, 35, 0.35),
+    0 0 24px -4px rgba(245, 166, 35, 0.35);
+  --shadow-premium: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 24px 60px -24px rgba(0, 0, 0, 0.7), 0 4px 16px -6px rgba(0, 0, 0, 0.4);
+
+  --scrollbar-thumb: 36 50 82;
+}
+
+html.light {
+  /* Warm-neutral off-white rather than stark white — reads as a
+     considered choice, not a default browser theme toggle. */
+  --ink-950-rgb: 246 247 251;
+  --ink-900-rgb: 255 255 255;
+  --ink-850-rgb: 255 255 255;
+  --ink-800-rgb: 242 244 249;
+  --ink-700-rgb: 232 236 244;
+  --ink-600-rgb: 216 222 234;
+  --ink-line-rgb: 224 228 238;
+  --ink-linesoft-rgb: 235 238 245;
+
+  --paper-hi-rgb: 15 23 42;
+  --paper-mid-rgb: 71 85 112;
+  --paper-dim-rgb: 118 130 153;
+
+  /* Deepened versions of the same brand hues — the identity carries
+     over, but each is tuned to hold AA contrast against a white panel
+     instead of the near-black one they were designed for. */
+  --gate-rgb: 179 106 8;
+  --gate-hi-rgb: 158 91 4;
+  --verified-rgb: 12 133 118;
+  --signal-red-rgb: 199 55 46;
+  --signal-violet-rgb: 100 84 199;
+
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 12px 30px -20px rgba(15, 23, 42, 0.16), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
+  --shadow-gate: 0 0 0 1px rgba(179, 106, 8, 0.3),
+    0 0 20px -6px rgba(179, 106, 8, 0.25);
+  --shadow-premium: 0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 24px 55px -28px rgba(15, 23, 42, 0.22), 0 4px 14px -6px rgba(15, 23, 42, 0.1);
+
+  --scrollbar-thumb: 202 209 224;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: rgb(var(--ink-950-rgb));
+    color: rgb(var(--paper-hi-rgb));
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  body {
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Space Grotesk", sans-serif;
+    letter-spacing: -0.01em;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--scrollbar-thumb)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgb(var(--scrollbar-thumb));
+    border-radius: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--gate-rgb));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-ink-850 border border-ink-line rounded-xl2 shadow-panel;
+  }
+  .panel-premium {
+    @apply bg-ink-850 border border-ink-line rounded-xl2 shadow-premium;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.14em] uppercase text-paper-dim;
+  }
+  /* Subtle 1px gradient hairline used for premium card headers/dividers —
+     a step up from a flat border without adding a new color. */
+  .hairline-gradient {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(var(--ink-line-rgb), 0) 0%,
+      rgba(var(--ink-line-rgb), 1) 20%,
+      rgba(var(--ink-line-rgb), 1) 80%,
+      rgba(var(--ink-line-rgb), 0) 100%
+    );
+  }
+}

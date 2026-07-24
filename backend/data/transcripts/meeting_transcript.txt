@@ -1,0 +1,17 @@
+Client wants an internal HR chatbot.
+
+The chatbot should answer employee queries.
+
+Need backend APIs.
+
+Need React dashboard.
+
+Need testing and deployment.
+
+Timeline is 4 weeks.
+
+Ravi can handle testing.
+
+Shravan can work on backend.
+
+Frontend resource yet to be finalized.
